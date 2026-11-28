@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Ticket - CloudDesk</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>CloudDesk</h1>
+        <p>IT Helpdesk Management System</p>
+    </header>
+
+    <main>
+        <h2>Create Support Ticket</h2>
+
+        <form method="POST">
+
+            <label>Employee Name</label>
+            <input type="text" name="employee_name" required>
+
+            <label>Issue Title</label>
+            <input type="text" name="title" required>
+
+            <label>Category</label>
+            <select name="category">
+                <option>Network</option>
+                <option>Hardware</option>
+                <option>Software</option>
+                <option>Security</option>
+                <option>Other</option>
+            </select>
+
+            <label>Priority</label>
+            <select name="priority">
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+                <option>Critical</option>
+            </select>
+
+            <label>Description</label>
+            <textarea name="description" required></textarea>
+
+            <button type="submit">Submit Ticket</button>
+
+        </form>
+
+        <a href="/">Back to Home</a>
+    </main>
+
+</body>
+</html>

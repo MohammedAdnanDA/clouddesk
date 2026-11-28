@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Tickets - CloudDesk</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>CloudDesk</h1>
+        <p>IT Helpdesk Management System</p>
+    </header>
+
+    <main>
+        <h2>Support Tickets</h2>
+
+        <table border="1" cellpadding="10">
+            <tr>
+                <th>ID</th>
+                <th>Employee</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Priority</th>
+                <th>Description</th>
+                <th>Status</th>
+            </tr>
+
+            {% for ticket in tickets %}
+            <tr>
+                <td>{{ ticket.id }}</td>
+                <td>{{ ticket.employee_name }}</td>
+                <td>{{ ticket.title }}</td>
+                <td>{{ ticket.category }}</td>
+                <td>{{ ticket.priority }}</td>
+                <td>{{ ticket.description }}</td>
+                <td>
+                    <form method="POST"
+                          action="{{ url_for('update_ticket', ticket_id=ticket.id) }}">
+
+                        <select name="status">
+                            {% for status in ["Open", "In Progress", "Resolved"] %}
+                            <option value="{{ status }}"
+                                {% if ticket.status == status %}selected{% endif %}>
+                                {{ status }}
+                            </option>
+                            {% endfor %}
+                        </select>
+
+                        <button type="submit">Update</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7">No tickets found.</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+        <a href="{{ url_for('home') }}" class="button">Back to Home</a>
+    </main>
+
+</body>
+</html>
